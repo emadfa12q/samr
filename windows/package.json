@@ -11,7 +11,7 @@
     "productName": "SAMR",
     "directories": {"output": "dist"},
     "files": ["main.cjs", "preload.cjs", "app/**/*", "package.json"],
-    "win": {"target": ["nsis", "portable"], "icon": "app/icon.ico"},
+    "win": {"target": ["nsis", "portable"]},
     "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true},
     "artifactName": "SAMR-${version}-${target}-${arch}.${ext}"
   }
