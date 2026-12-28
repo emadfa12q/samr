@@ -13,7 +13,7 @@
     "files": ["main.cjs", "preload.cjs", "app/**/*", "package.json"],
     "win": {"target": ["nsis", "portable"]},
     "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true},
-    "artifactName": "SAMR-${version}-${arch}.${ext}"
+    "artifactName": "SAMR-${version}-${arch}.${ext}",
     "nsis": {
        "artifactName": "SAMR-Setup-${version}-${arch}.${ext}"
     },
