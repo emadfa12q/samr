@@ -1,0 +1,35 @@
+name: Build SAMR Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle font
+        shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://raw.githubusercontent.com/google/fonts/main/ofl/vazirmatn/Vazirmatn%5Bwght%5D.ttf' -OutFile windows/app/Vazirmatn.ttf
+          Invoke-WebRequest 'https://raw.githubusercontent.com/google/fonts/main/ofl/vazirmatn/OFL.txt' -OutFile windows/app/OFL.txt
+      - name: Install dependencies
+        working-directory: windows
+        run: npm install --no-audit --no-fund
+      - name: Build Windows installer and portable
+        working-directory: windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SAMR-3.2-Windows-x64
+          path: |
+            windows/dist/*-nsis-*.exe
+            windows/dist/*-portable-*.exe
+          if-no-files-found: error
