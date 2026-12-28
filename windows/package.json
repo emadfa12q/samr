@@ -14,5 +14,11 @@
     "win": {"target": ["nsis", "portable"]},
     "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true},
     "artifactName": "SAMR-${version}-${arch}.${ext}"
+    "nsis": {
+       "artifactName": "SAMR-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+       "artifactName": "SAMR-Portable-${version}-${arch}.${ext}"
+    }
   }
 }
